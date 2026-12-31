@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Zap, Shield, Cpu, Gauge, Terminal, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Zap, Shield, Cpu, Terminal, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { CTASection } from "@/components/shared/cta-section";
 
 export const metadata: Metadata = {
-  title: "About | CyberSlayerCorpz",
+  title: "About",
   description:
     "CyberSlayerCorpz is an independent digital studio and software engineering practice focused on helping businesses build dependable digital systems, fast websites, and AI automation.",
 };

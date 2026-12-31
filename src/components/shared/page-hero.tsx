@@ -24,11 +24,12 @@ export function PageHero({
       />
       <Container className="relative">
         <SectionHeading
+          as="h1"
           eyebrow={eyebrow}
           title={title}
           highlight={highlight}
           description={description}
-          className="[&_h2]:text-5xl sm:[&_h2]:text-6xl lg:[&_h2]:text-7xl"
+          className="[&_h1]:text-5xl sm:[&_h1]:text-6xl lg:[&_h1]:text-7xl"
         />
       </Container>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-white/[0.08]" />

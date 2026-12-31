@@ -14,7 +14,6 @@ import {
   Layers,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Button } from "@/components/ui/button";
 
 const HIGHLIGHTS = [
   {

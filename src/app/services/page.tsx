@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Sparkles, Layers, Cpu, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Sparkles, Layers, Cpu, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { CTASection } from "@/components/shared/cta-section";
 import { SERVICE_GROUPS } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Services | CyberSlayerCorpz",
+  title: "Services",
   description:
     "Custom web applications, bespoke business software, digital product catalogs, technical SEO, and practical AI automation.",
 };

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { COMPANY_CONTACT } from "@/data/company";
 
 const FOOTER_COLUMNS = [
   {
@@ -19,8 +20,8 @@ const FOOTER_COLUMNS = [
     title: "Studio",
     links: [
       { label: "Work", href: "/work" },
-      { label: "Demo Directory", href: "/demo" },
-      { label: "Club", href: "/club" },
+      { label: "Demo Directory", href: "https://demo.cyberslayercorpz.dev", external: true },
+      { label: "Club", href: "https://club.cyberslayercorpz.dev", external: true },
       { label: "Process", href: "/process" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
@@ -40,10 +41,10 @@ export function Footer() {
           </p>
           <div className="mt-2">
             <a
-              href="mailto:tanzeemrockz@cyberslayercorpz.dev"
+              href={`mailto:${COMPANY_CONTACT.email}`}
               className="text-xs text-white/40 transition-colors hover:text-white"
             >
-              tanzeemrockz@cyberslayercorpz.dev
+              {COMPANY_CONTACT.email}
             </a>
           </div>
         </div>
@@ -53,15 +54,27 @@ export function Footer() {
             <span className="mb-1 text-sm font-semibold tracking-wide text-white">
               {col.title}
             </span>
-            {col.links.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="w-fit text-sm text-fg-muted transition-colors hover:text-fg"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {col.links.map((link) =>
+              "external" in link && link.external ? (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-fit text-sm text-fg-muted transition-colors hover:text-fg"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="w-fit text-sm text-fg-muted transition-colors hover:text-fg"
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
           </div>
         ))}
 

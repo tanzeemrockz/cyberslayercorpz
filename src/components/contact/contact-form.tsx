@@ -54,16 +54,17 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <input name="name" required placeholder="Name *" className={inputClasses} />
-        <input name="company" placeholder="Company" className={inputClasses} />
+        <input name="name" required aria-label="Name" placeholder="Name *" className={inputClasses} />
+        <input name="company" aria-label="Company" placeholder="Company" className={inputClasses} />
         <input
           name="email"
           type="email"
           required
+          aria-label="Email"
           placeholder="Email *"
           className={inputClasses}
         />
-        <input name="phone" placeholder="Phone" className={inputClasses} />
+        <input name="phone" aria-label="Phone" placeholder="Phone" className={inputClasses} />
       </div>
 
       <fieldset className="flex flex-col gap-3">
@@ -83,14 +84,15 @@ export function ContactForm() {
       <textarea
         name="description"
         required
+        aria-label="Project Description"
         placeholder="Project Description *"
         rows={5}
         className={inputClasses}
       />
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <input name="budget" placeholder="Budget" className={inputClasses} />
-        <input name="timeline" placeholder="Timeline" className={inputClasses} />
+        <input name="budget" aria-label="Budget" placeholder="Budget" className={inputClasses} />
+        <input name="timeline" aria-label="Timeline" placeholder="Timeline" className={inputClasses} />
       </div>
 
       <button

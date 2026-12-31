@@ -19,6 +19,7 @@ export function SectionHeading({
   highlight,
   description,
   align = "left",
+  as: Tag = "h2",
   className,
 }: {
   eyebrow?: string;
@@ -27,6 +28,7 @@ export function SectionHeading({
   highlight?: string;
   description?: string;
   align?: "left" | "center";
+  as?: "h1" | "h2";
   className?: string;
 }) {
   return (
@@ -38,7 +40,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="max-w-3xl text-4xl leading-[1.04] font-medium tracking-[-0.04em] text-fg sm:text-5xl lg:text-[3.5rem]">
+      <Tag className="max-w-3xl text-4xl leading-[1.04] font-medium tracking-[-0.04em] text-fg sm:text-5xl lg:text-[3.5rem]">
         {title}
         {highlight && (
           <>
@@ -46,7 +48,7 @@ export function SectionHeading({
             <span className="text-fg/40">{highlight}</span>
           </>
         )}
-      </h2>
+      </Tag>
       {description && (
         <p
           className={cn(

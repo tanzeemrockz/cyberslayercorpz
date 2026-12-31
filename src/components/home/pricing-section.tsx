@@ -3,7 +3,6 @@
 import { Check, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
 const FEATURES = [

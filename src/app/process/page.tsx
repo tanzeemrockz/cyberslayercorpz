@@ -7,7 +7,7 @@ import { CTASection } from "@/components/shared/cta-section";
 import { PROCESS_STEPS } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Process | CyberSlayerCorpz",
+  title: "Process",
   description: "A disciplined, sprint-based engineering lifecycle designed to eliminate guesswork, speed up turnaround, and ensure flawless delivery.",
 };
 

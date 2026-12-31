@@ -7,7 +7,7 @@ import { COMPANY_CONTACT } from "@/data/company";
 import { MessageSquare, Mail, MapPin, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact | CyberSlayerCorpz",
+  title: "Contact",
   description: "Initiate your project with CyberSlayerCorpz. Direct founder access, sub-second edge builds, and full client sovereignty.",
 };
 
@@ -45,11 +45,12 @@ export default function ContactPage() {
       <Container className="relative grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-10">
           <SectionHeading
+            as="h1"
             eyebrow="Initiate Build"
             title="Direct engineering collaboration."
             highlight="Zero friction."
             description="Have a new project or looking to upgrade your digital architecture? Share your requirements below, or contact us directly on WhatsApp for an immediate technical assessment."
-            className="[&_h2]:text-5xl sm:[&_h2]:text-6xl lg:[&_h2]:text-7xl"
+            className="[&_h1]:text-5xl sm:[&_h1]:text-6xl lg:[&_h1]:text-7xl"
           />
           <div className="rounded-2xl border border-white/10 bg-[#0c0c10] p-6 sm:p-9">
             <ContactForm />

@@ -31,6 +31,15 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const activeHref = NAV_LINKS.find(
     (link) => pathname === link.href || pathname.startsWith(`${link.href}/`)
   )?.href;
@@ -92,18 +101,18 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="flex size-10 items-center justify-center rounded-full border border-white/10 md:hidden"
+            className="flex size-10 flex-col items-center justify-center gap-[5px] rounded-full border border-white/10 transition-colors hover:border-white/25 md:hidden"
           >
             <span
               className={cn(
-                "block h-px w-4 bg-fg transition-transform duration-300",
-                open && "translate-y-[2px] rotate-45"
+                "block h-px w-4 origin-center bg-fg transition-transform duration-300",
+                open && "translate-y-[3px] rotate-45"
               )}
             />
             <span
               className={cn(
-                "block h-px w-4 bg-fg transition-transform duration-300 -translate-y-[3px]",
-                open && "translate-y-[-2px] -rotate-45"
+                "block h-px w-4 origin-center bg-fg transition-transform duration-300",
+                open && "-translate-y-[3px] -rotate-45"
               )}
             />
           </button>

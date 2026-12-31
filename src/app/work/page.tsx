@@ -7,7 +7,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { CTASection } from "@/components/shared/cta-section";
 
 export const metadata: Metadata = {
-  title: "Work | CyberSlayerCorpz",
+  title: "Work",
   description:
     "Explore our production deployments and client showcases, including our first client Nizam Butterfly (nizambutterfly.com) and the CyberSlayerCorpz demo directory.",
 };
@@ -126,7 +126,7 @@ export default function WorkPage() {
                   alt="Nizam Butterfly Cover"
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover object-center"
+                  className="object-cover object-top"
                 />
               </div>
             </div>

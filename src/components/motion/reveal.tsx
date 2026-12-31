@@ -38,12 +38,11 @@ const staggerParent = (stagger: number, delay: number): Variants => ({
 });
 
 const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+  hidden: { opacity: 0, y: 18 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.9, ease: EASE_OUT },
+    transition: { duration: 0.45, ease: EASE_OUT },
   },
 };
 

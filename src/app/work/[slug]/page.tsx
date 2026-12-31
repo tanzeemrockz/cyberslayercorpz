@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ArrowUpRight, ExternalLink } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { DitherField } from "@/components/ui/dither-field";
 import { Eyebrow } from "@/components/ui/section-heading";
@@ -23,7 +22,7 @@ export async function generateMetadata({
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: `${project.name} | CyberSlayerCorpz`,
+    title: project.name,
     description: project.description,
   };
 }

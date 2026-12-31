@@ -125,7 +125,7 @@ CDN Required: https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js
    - Card 2: In The Lab (Dashed card, progress state, Instagram link).
 
 4. Section 4 (Unpinned Native Scroll):
-   - Restores native page scroll for footer, socials (@cyberslayercorpz, @shareshedapp, GitHub, cyberslayercorpz@gmail.com).
+   - Restores native page scroll for footer, socials (@cyberslayercorpz, @shareshedapp, GitHub, hello@cyberslayercorpz.dev).
    - Signature Line:
      "Made with ❤️ by tanzeemrockz | Operator: CyberSlayerCorpz"
      * "tanzeemrockz" in rgb(211,84,0)
