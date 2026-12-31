@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, X, Shield, Zap, Terminal, Sparkles } from "lucide-react";
+import { Check, X, Shield, Zap, Terminal, PenTool } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { ProcessTimeline } from "@/components/process/process-timeline";
 import { PageHero } from "@/components/shared/page-hero";
@@ -26,7 +26,7 @@ const PHASES = [
     description:
       "We craft high-contrast, accessible interfaces strictly in Google Sans with purposeful motion and mobile-first touch ergonomics. Every screen is designed to guide users directly toward conversion.",
     deliverable: "Component Library · Mobile-First UI · Interactive Preview",
-    icon: Sparkles,
+    icon: PenTool,
   },
   {
     phase: "Sprint 03",

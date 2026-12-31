@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, Globe, Lock, Sparkles, MessageCircle, Zap } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Globe, Lock, Award, MessageCircle, Zap } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { CTASection } from "@/components/shared/cta-section";
@@ -30,7 +30,7 @@ export default function WorkPage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-accent-orange/20 bg-accent-orange/10 px-3.5 py-1 text-xs font-semibold text-accent-orange tracking-wider uppercase mb-3">
-                <Sparkles className="size-3" />
+                <Award className="size-3" aria-hidden="true" />
                 <span>Featured Client Milestone</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white">

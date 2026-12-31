@@ -101,7 +101,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="flex size-10 flex-col items-center justify-center gap-[5px] rounded-full border border-white/10 transition-colors hover:border-white/25 md:hidden"
+            className="flex size-11 flex-col items-center justify-center gap-[5px] rounded-full border border-white/10 transition-colors hover:border-white/25 md:hidden"
           >
             <span
               className={cn(

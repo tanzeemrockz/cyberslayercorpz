@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 
-// Stub: validates and logs a lead. Swap for real persistence (Postgres/
-// Supabase) plus email notification once the leads table exists — see
-// spec §34.
+// Stub: validates and logs a lead. Swap for real persistence (DB or email
+// notification) once configured.
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
 

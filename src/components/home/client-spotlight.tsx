@@ -10,7 +10,7 @@ import {
   Zap,
   ShieldCheck,
   TrendingUp,
-  Sparkles,
+  Award,
   Layers,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -63,7 +63,7 @@ export function ClientSpotlight() {
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full border border-accent-orange/20 bg-accent-orange/10 px-4 py-1.5 text-xs font-semibold text-accent-orange tracking-wider uppercase mb-5">
-            <Sparkles className="size-3.5" />
+            <Award className="size-3.5" aria-hidden="true" />
             <span>First Client Production Release</span>
           </div>
 
@@ -110,7 +110,7 @@ export function ClientSpotlight() {
               </div>
 
               <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-400 uppercase tracking-wider">
-                <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="size-2 rounded-full bg-emerald-400" aria-hidden="true" />
                 <span className="hidden sm:inline">Edge Live</span>
               </div>
             </div>
@@ -164,8 +164,8 @@ export function ClientSpotlight() {
                     Ready-Roasted Vermicelli &amp; 7-Min Biriyani Kits
                   </h3>
                   <p className="text-xs text-white/60 leading-relaxed">
-                    Tactile food showcases engineered for seamless retail distributor browsing and
-                    instant bulk quotation requests.
+                    Tactile food showcases engineered for fast retail distributor browsing and
+                    direct bulk quotation requests.
                   </p>
                 </div>
               </div>

@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
     approach:
       "We engineered a modern, high-contrast web platform anchored in tactile food presentation. We architected a zero-latency product directory with structured JSON-LD schema, instant WhatsApp wholesale routing pre-loaded with SKU quantities, and responsive mobile-first navigation tailored for store managers and procurement officers on the move.",
     solution:
-      "A lightning-fast, production-grade web platform at nizambutterfly.com. Features direct B2B wholesale dispatch, interactive product showcases, rich nutritional specifications, and seamless WhatsApp inquiry channels with zero overhead.",
+      "A fast, production-grade web platform at nizambutterfly.com. Features direct B2B wholesale dispatch, interactive product showcases, rich nutritional specifications, and direct WhatsApp inquiry channels with zero overhead.",
     features: [
       "Direct WhatsApp B2B wholesale order routing with automated SKU pre-population",
       "Interactive product directory for Ready-Roasted Semiya, 7-Min Biriyani, and Ragi Pasta",
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
       "WhatsApp Business API Hooks",
     ],
     timeline: "2 Weeks to Production",
-    results: "Live at nizambutterfly.com with sub-second TTFB, seamless wholesale inquiry capture across South India, and 100% Google Lighthouse performance.",
+    results: "Live at nizambutterfly.com with sub-second TTFB, direct wholesale inquiry capture across South India, and 100% Google Lighthouse performance.",
     clientUrl: "https://nizambutterfly.com",
     coverImage: "/work/nizambutterfly.jpg",
   },
@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     type: "Ordering & Inquiry Portal",
     category: "web",
     services: ["Interactive Menu", "Event Inquiries"],
-    description: "A fast, appetizing ordering and event menu consultation platform built for seamless mobile booking.",
+    description: "A fast, appetizing ordering and event menu consultation platform built for simple mobile booking.",
     problem: "High customer friction during large event inquiries and festival booking seasons.",
     approach: "Simplified menu selection into intuitive packages with automated inquiry breakdowns.",
     solution: "Dynamic menu calculator with one-tap inquiry dispatch directly to the catering dispatch team.",

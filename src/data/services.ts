@@ -41,7 +41,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     items: [
       "Custom LLM API Integrations (Groq, OpenAI)",
       "Automated WhatsApp Lead Routing",
-      "Intelligent Knowledge Base Assistants",
+      "Knowledge Base Assistants",
       "Webhook & Workflow Automations",
       "Custom Data Extraction Engines",
     ],
@@ -120,7 +120,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     services: [
       {
         title: "Conversational Inquiry Assistants",
-        description: "Intelligent chat and inquiry routing agents tailored to your business catalog and trained on your exact documentation.",
+        description: "Custom chat and inquiry routing agents tailored to your business catalog and trained on your exact documentation.",
         items: [
           "Groq & OpenAI Model Integration",
           "Automated Customer Intent Triage",

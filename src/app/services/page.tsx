@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles, Layers, Cpu, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Rocket, Layers, Cpu, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { CTASection } from "@/components/shared/cta-section";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const ENGAGEMENT_MODELS = [
   {
-    icon: Sparkles,
+    icon: Rocket,
     badge: "Most Popular for Businesses",
     title: "Starter Build",
     price: "₹7,000",
@@ -35,7 +35,7 @@ const ENGAGEMENT_MODELS = [
   },
   {
     icon: Cpu,
-    badge: "Intelligent Workflows",
+    badge: "Automated Workflows",
     title: "AI & Workflow Automation",
     price: "Custom Scope",
     description:
@@ -62,7 +62,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Engineered capabilities for"
         highlight="ambitious brands."
-        description="From sub-second web platforms and interactive B2B catalogs to custom software and intelligent automation. We craft digital infrastructure that turns traffic into revenue and eliminates operational bottlenecks."
+        description="From sub-second web platforms and interactive B2B catalogs to custom software and practical automation. We build digital infrastructure that turns traffic into revenue and removes operational bottlenecks."
       />
 
       {/* Main Service Pillars */}

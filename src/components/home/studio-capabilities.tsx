@@ -1,4 +1,4 @@
-import { Globe, Code2, Cpu, LineChart, Sparkles, ShieldCheck } from "lucide-react";
+import { Globe, Code2, Cpu, LineChart, Palette, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/container";
 
 const CAPABILITIES = [
@@ -31,7 +31,7 @@ const CAPABILITIES = [
     tags: ["Semantic HTML", "Schema.org", "Core Web Vitals", "Analytics"],
   },
   {
-    icon: Sparkles,
+    icon: Palette,
     title: "Creative Identity & Motion",
     description:
       "Striking dark-mode design languages, bespoke interactive typography, dynamic 3D elements, and micro-interactions that leave a lasting impression.",
