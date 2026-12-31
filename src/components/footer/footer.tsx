@@ -21,7 +21,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Work", href: "/work" },
       { label: "Demo Directory", href: "https://demo.cyberslayercorpz.dev", external: true },
-      { label: "Club", href: "https://club.cyberslayercorpz.dev", external: true },
+      { label: "Club", href: "https://joinslc.xyz", external: true },
       { label: "Process", href: "/process" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },

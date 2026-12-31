@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Redirecting to CyberSlayerCorpz Club...",
-  description: "Redirecting to club.cyberslayercorpz.dev",
+  description: "Redirecting to joinslc.xyz",
 };
 
 export default function ClubPage() {
-  redirect("https://club.cyberslayercorpz.dev");
+  redirect("https://joinslc.xyz");
 }

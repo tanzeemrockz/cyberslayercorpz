@@ -5,12 +5,12 @@ const nextConfig = {
     return [
       {
         source: '/club',
-        destination: 'https://club.cyberslayercorpz.dev',
+        destination: 'https://joinslc.xyz',
         permanent: false,
       },
       {
         source: '/club/:path*',
-        destination: 'https://club.cyberslayercorpz.dev/:path*',
+        destination: 'https://joinslc.xyz/:path*',
         permanent: false,
       },
       {
