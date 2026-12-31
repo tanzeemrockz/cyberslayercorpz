@@ -25,17 +25,17 @@ const HIGHLIGHTS = [
   },
   {
     icon: Zap,
-    title: "Sub-Second Edge Performance",
+    title: "Fast Edge Delivery",
     description:
-      "Zero-bloat architecture deployed on the Vercel Edge Network, ensuring instant mobile response times for shop owners in the field.",
-    stat: "< 0.8s TTFB",
+      "Lightweight static-first architecture deployed on the Vercel Edge Network for quick mobile loading for shop owners in the field.",
+    stat: "Edge Hosted",
   },
   {
     icon: TrendingUp,
-    title: "Structured Schema & SEO Ranking",
+    title: "Structured Schema & SEO",
     description:
-      "Rich JSON-LD Organization, Product, and ItemList schema graphs optimized for South Indian food and grocery search discovery.",
-    stat: "100% SEO Graph",
+      "Rich JSON-LD Organization, Product, and ItemList schema graphs built for South Indian food and grocery search discovery.",
+    stat: "JSON-LD Schema",
   },
   {
     icon: ShieldCheck,

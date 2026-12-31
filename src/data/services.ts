@@ -149,7 +149,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     services: [
       {
         title: "Core Web Vitals Engineering",
-        description: "We optimize your digital assets and JavaScript payload to score 95+ on Google Lighthouse audits.",
+        description: "We optimize your digital assets and JavaScript payload for strong Google Lighthouse performance and accessibility.",
         items: [
           "Sub-300ms Time-to-First-Byte (TTFB)",
           "Lossless Image Compression & Modern Formats",
@@ -201,8 +201,8 @@ export const WHY_CYBERSLAYER_CORPZ = [
     description: "Your domain, hosting accounts, Git repositories, API keys, and assets belong entirely to you. Absolutely zero vendor lock-in.",
   },
   {
-    title: "Sub-Second Edge Speed",
-    description: "Every site is custom-crafted in Next.js and deployed to global edge CDNs. We target 95+ Lighthouse scores on every build.",
+    title: "Fast Edge Delivery",
+    description: "Every site is custom-crafted in Next.js and deployed to global edge CDNs with lean asset budgets and clean rendering.",
   },
   {
     title: "Conversion-First Architecture",
@@ -231,7 +231,7 @@ export const PROCESS_STEPS = [
   {
     number: "04",
     title: "Auditing, Hardening & Speed Optimization",
-    description: "Rigorous cross-device testing across iOS, Android, and desktop viewports. We run automated Lighthouse audits, verify SSL/DNS propagation, and ensure 95+ Core Web Vitals.",
+    description: "Cross-device testing across iOS, Android, and desktop viewports. We run Lighthouse audits, verify SSL and DNS propagation, and check Core Web Vitals before handover.",
   },
   {
     number: "05",

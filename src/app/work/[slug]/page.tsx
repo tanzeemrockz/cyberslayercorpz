@@ -100,14 +100,18 @@ export default async function CaseStudyPage({
       <section className="pb-12">
         <Container>
           <div className="rounded-2xl border border-white/10 bg-[#0c0c10] p-2.5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#070708]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-gradient-to-br from-[#121217] via-[#0d0d12] to-[#070708]">
               <Image
                 src={project.coverImage}
                 alt={`${project.name} preview`}
                 fill
                 priority
                 sizes="(min-width: 1280px) 1240px, 100vw"
-                className="object-cover object-top"
+                className={
+                  project.coverImage.endsWith(".png")
+                    ? "object-contain p-8 drop-shadow-[0_20px_48px_rgba(255,138,61,0.2)]"
+                    : "object-cover object-top"
+                }
               />
             </div>
           </div>

@@ -120,13 +120,13 @@ export default function WorkPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#121217] to-[#08080a]">
+              <div className="lg:col-span-6 relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#121217] via-[#0d0d12] to-[#08080a] p-6">
                 <Image
-                  src="/work/nizambutterfly.jpg"
-                  alt="Nizam Butterfly Cover"
+                  src="/work/nizambutterfly-classic.png"
+                  alt="Nizam Butterfly Ready-Roasted Vermicelli"
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover object-top"
+                  className="object-contain p-4 drop-shadow-[0_18px_40px_rgba(255,138,61,0.22)]"
                 />
               </div>
             </div>

@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: "< 350ms", label: "Average Edge TTFB", detail: "Sub-second load times on global edge CDN networks." },
-  { value: "95+", label: "Lighthouse Score", detail: "Verified performance, accessibility, and SEO across all builds." },
+  { value: "Edge", label: "Global CDN Hosting", detail: "Deployed close to visitors on modern edge networks." },
+  { value: "Next.js", label: "Modern App Stack", detail: "React 19, TypeScript, and clean modular architecture." },
   { value: "100%", label: "Code Sovereignty", detail: "Complete client handover with zero proprietary vendor lock-in." },
   { value: "0", label: "Junior Handoffs", detail: "Direct collaboration with senior engineers who code your build." },
 ];

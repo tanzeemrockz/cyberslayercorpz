@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { COMPANY_CONTACT } from "@/data/company";
 
 const NEEDS = [
   "Website",
@@ -15,16 +16,20 @@ const NEEDS = [
 ];
 
 const inputClasses =
-  "w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3.5 text-sm text-fg transition-all placeholder:text-fg-muted/70 hover:border-white/20 focus:border-white/30 focus:bg-black/60 focus:ring-4 focus:ring-white/[0.06] focus:outline-none";
+  "w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3.5 text-sm text-fg transition-all placeholder:text-fg-muted/60 hover:border-white/20 focus:border-white/30 focus:bg-black/60 focus:ring-4 focus:ring-white/[0.06] focus:outline-none";
+
+const labelClasses = "flex flex-col gap-2 text-xs font-medium text-white/70";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("submitting");
+    setErrorMessage("");
 
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
@@ -35,45 +40,112 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        const payload = await res.json().catch(() => null);
+        throw new Error(
+          typeof payload?.error === "string" ? payload.error : "Request failed"
+        );
+      }
       setStatus("success");
       form.reset();
-    } catch {
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
       setStatus("error");
     }
   }
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-3 px-8 py-16 text-center">
-        <p className="text-2xl font-semibold text-fg">Thanks, we&apos;ll be in touch shortly.</p>
+      <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
+        <p className="text-2xl font-semibold text-fg">
+          Thanks, we&apos;ll be in touch shortly.
+        </p>
+        <p className="max-w-sm text-sm text-fg-muted">
+          Need to share files or follow up right away? Email{" "}
+          <a
+            href={`mailto:${COMPANY_CONTACT.email}`}
+            className="text-white underline underline-offset-4 hover:text-accent-orange transition-colors"
+          >
+            {COMPANY_CONTACT.email}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-2 rounded-full border border-white/15 px-5 py-2 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white"
+        >
+          Send another request
+        </button>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <input name="name" required aria-label="Name" placeholder="Name *" className={inputClasses} />
-        <input name="company" aria-label="Company" placeholder="Company" className={inputClasses} />
-        <input
-          name="email"
-          type="email"
-          required
-          aria-label="Email"
-          placeholder="Email *"
-          className={inputClasses}
-        />
-        <input name="phone" aria-label="Phone" placeholder="Phone" className={inputClasses} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label htmlFor="contact-name" className={labelClasses}>
+          <span>Name *</span>
+          <input
+            id="contact-name"
+            name="name"
+            required
+            autoComplete="name"
+            placeholder="Your name"
+            className={inputClasses}
+          />
+        </label>
+        <label htmlFor="contact-company" className={labelClasses}>
+          <span>Company</span>
+          <input
+            id="contact-company"
+            name="company"
+            autoComplete="organization"
+            placeholder="Business or studio name"
+            className={inputClasses}
+          />
+        </label>
+        <label htmlFor="contact-email" className={labelClasses}>
+          <span>Email *</span>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@company.com"
+            className={inputClasses}
+          />
+        </label>
+        <label htmlFor="contact-phone" className={labelClasses}>
+          <span>Phone</span>
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+91 ..."
+            className={inputClasses}
+          />
+        </label>
       </div>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-1 text-sm text-fg-muted">What do you need?</legend>
+        <legend className="mb-1 text-xs font-medium text-white/70">
+          What do you need?
+        </legend>
         <div className="flex flex-wrap gap-2">
           {NEEDS.map((need) => (
             <label key={need} className="cursor-pointer">
-              <input type="radio" name="service" value={need} className="peer sr-only" />
-              <span className="inline-flex rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-fg-muted transition-all hover:border-white/25 hover:text-fg peer-checked:border-transparent peer-checked:bg-fg peer-checked:font-medium peer-checked:text-black peer-focus-visible:ring-2 peer-focus-visible:ring-white/40">
+              <input
+                type="radio"
+                name="service"
+                value={need}
+                className="peer sr-only"
+              />
+              <span className="inline-flex min-h-[40px] items-center rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-fg-muted transition-all hover:border-white/25 hover:text-fg peer-checked:border-transparent peer-checked:bg-fg peer-checked:font-medium peer-checked:text-black peer-focus-visible:ring-2 peer-focus-visible:ring-white/40">
                 {need}
               </span>
             </label>
@@ -81,31 +153,57 @@ export function ContactForm() {
         </div>
       </fieldset>
 
-      <textarea
-        name="description"
-        required
-        aria-label="Project Description"
-        placeholder="Project Description *"
-        rows={5}
-        className={inputClasses}
-      />
+      <label htmlFor="contact-description" className={labelClasses}>
+        <span>Project description *</span>
+        <textarea
+          id="contact-description"
+          name="description"
+          required
+          placeholder="Tell us what you want to build, key goals, or any reference links"
+          rows={5}
+          className={inputClasses}
+        />
+      </label>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <input name="budget" aria-label="Budget" placeholder="Budget" className={inputClasses} />
-        <input name="timeline" aria-label="Timeline" placeholder="Timeline" className={inputClasses} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label htmlFor="contact-budget" className={labelClasses}>
+          <span>Budget</span>
+          <input
+            id="contact-budget"
+            name="budget"
+            placeholder="Estimated range"
+            className={inputClasses}
+          />
+        </label>
+        <label htmlFor="contact-timeline" className={labelClasses}>
+          <span>Timeline</span>
+          <input
+            id="contact-timeline"
+            name="timeline"
+            placeholder="Target launch window"
+            className={inputClasses}
+          />
+        </label>
       </div>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="self-start rounded-full bg-fg px-6 py-3 text-sm font-medium text-black transition-colors hover:bg-white disabled:opacity-50"
+        className="min-h-[44px] self-start rounded-full bg-fg px-6 py-3 text-sm font-medium text-black transition-colors hover:bg-white disabled:opacity-50"
       >
         {status === "submitting" ? "Sending…" : "Send project request"}
       </button>
 
       {status === "error" && (
-        <p className="text-sm text-accent-orange">
-          Something went wrong. Please try again or email us directly.
+        <p role="alert" className="text-sm text-accent-orange">
+          {errorMessage || "Something went wrong."} Please try again or email{" "}
+          <a
+            href={`mailto:${COMPANY_CONTACT.email}`}
+            className="underline underline-offset-4 hover:text-white transition-colors"
+          >
+            {COMPANY_CONTACT.email}
+          </a>{" "}
+          directly.
         </p>
       )}
     </form>

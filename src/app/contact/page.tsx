@@ -62,7 +62,7 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.04] p-7 transition-all hover:border-emerald-500/30">
             <h3 className="text-lg font-semibold text-white">Prefer instant messaging?</h3>
             <p className="mt-1 text-xs sm:text-sm leading-relaxed text-white/60">
-              Skip the form and chat directly with our engineering founders. Average response time: under 1 hour.
+              Skip the form and chat directly with our engineering founders to scope your build.
             </p>
             <a
               href={whatsappUrl}

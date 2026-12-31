@@ -41,7 +41,7 @@ const PHASES = [
     title: "Auditing, Verification & 100% Handover",
     description:
       "We run automated Google Lighthouse audits, test across iOS and Android browsers, configure custom domain DNS, and deploy to global edge CDNs. Complete repository and credential handover to you.",
-    deliverable: "95+ Lighthouse Score · Global Edge CDN · 100% Code Sovereignty",
+    deliverable: "Lighthouse Audit · Global Edge CDN · Full Code Handover",
     icon: Shield,
   },
 ];
