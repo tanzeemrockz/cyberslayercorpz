@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { ParticleButton } from "@/components/ui/particle-button";
 import { COMPANY_CONTACT } from "@/data/company";
+import { ContactVerification } from "./contact-verification";
+
+const verificationKey = process.env.NEXT_PUBLIC_CSC_TURNSTILE_SITE_KEY?.trim();
 
 const NEEDS = [
   "Website",
@@ -27,14 +30,26 @@ type Status = "idle" | "submitting" | "success" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [verificationToken, setVerificationToken] = useState("");
+  const [verificationReset, setVerificationReset] = useState(0);
+  const submission = useRef<{ fields: string; id: string } | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "submitting" || (verificationKey && !verificationToken)) return;
     setStatus("submitting");
     setErrorMessage("");
 
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
+    if (verificationKey) {
+      const fields = JSON.stringify(data);
+      if (submission.current?.fields !== fields) {
+        submission.current = { fields, id: crypto.randomUUID() };
+      }
+      data.submissionId = submission.current.id;
+      data.turnstileToken = verificationToken;
+    }
 
     try {
       const res = await fetch("/api/leads", {
@@ -55,6 +70,11 @@ export function ContactForm() {
         err instanceof Error ? err.message : "Something went wrong."
       );
       setStatus("error");
+    } finally {
+      if (verificationKey) {
+        setVerificationToken("");
+        setVerificationReset((value) => value + 1);
+      }
     }
   }
 
@@ -220,9 +240,16 @@ export function ContactForm() {
         </label>
       </div>
 
+      {verificationKey && (
+        <ContactVerification
+          siteKey={verificationKey}
+          onToken={setVerificationToken}
+          reset={verificationReset}
+        />
+      )}
       <ParticleButton
         type="submit"
-        disabled={status === "submitting"}
+        disabled={status === "submitting" || Boolean(verificationKey && !verificationToken)}
         className="self-start"
       >
         {status === "submitting" ? "Sending…" : "Send project request"}
