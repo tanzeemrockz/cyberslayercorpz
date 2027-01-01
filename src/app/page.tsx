@@ -13,11 +13,11 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <ClientSpotlight />
       <StudioStats />
       <StudioCapabilities />
       <InteractiveBento />
       <TheCyberSlayerEdge />
-      <ClientSpotlight />
       <ExecutionRoadmap />
       <PricingSection />
       <ClientFAQ />

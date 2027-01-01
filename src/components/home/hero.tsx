@@ -171,7 +171,7 @@ export function Hero() {
             href="#work-showcase"
             className="hidden sm:inline-flex shrink-0 items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors cursor-pointer ml-4"
           >
-            <span>Scroll</span>
+            <span>Featured work</span>
             <ArrowDown className="size-3 text-white/60" />
           </a>
         </div>

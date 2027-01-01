@@ -51,7 +51,7 @@ const CAPABILITIES = [
 
 export function StudioCapabilities() {
   return (
-    <section id="work-showcase" className="relative py-28 border-b border-white/[0.08] bg-[#070708]">
+    <section className="relative py-28 border-b border-white/[0.08] bg-[#070708]">
       <Container className="flex flex-col gap-14 sm:gap-18">
         <div className="max-w-2xl">
           <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-white">
