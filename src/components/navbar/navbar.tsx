@@ -9,8 +9,10 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import PillNav from "@/components/PillNav";
 
 const NAV_LINKS = [
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Process", href: "/process" },
@@ -22,7 +24,6 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,8 +43,7 @@ export function Navbar() {
 
   const activeHref = NAV_LINKS.find(
     (link) => pathname === link.href || pathname.startsWith(`${link.href}/`)
-  )?.href;
-  const pillHref = hovered ?? activeHref;
+  )?.href ?? "";
 
   return (
     <motion.header
@@ -57,38 +57,29 @@ export function Navbar() {
           : "border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-5 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:px-8">
-        <div className="flex w-fit items-center">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
+        <div className="flex w-fit items-center md:hidden">
           <BrandLogo />
         </div>
 
-        {/* Links sit in a hairline capsule; a pill slides to the hovered or current page. */}
-        <nav
-          onMouseLeave={() => setHovered(null)}
-          className="hidden items-center rounded-full border border-white/[0.08] bg-white/[0.02] p-1 md:flex"
-        >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={link.href === activeHref ? "page" : undefined}
-              onMouseEnter={() => setHovered(link.href)}
-              className={cn(
-                "relative isolate rounded-full px-4 py-1.5 text-sm font-medium tracking-normal transition-colors duration-300",
-                link.href === pillHref ? "text-fg" : "text-fg-muted"
-              )}
-            >
-              {link.href === pillHref && (
-                <motion.span
-                  layoutId="nav-pill"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]"
-                />
-              )}
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden md:block">
+          <PillNav
+            logo="/icon.svg"
+            logoAlt="CyberSlayerCorpz home"
+            logoHref="/"
+            items={NAV_LINKS}
+            activeHref={activeHref}
+            linkComponent={Link}
+            itemStyle="pill"
+            hoverEffect="fill"
+            indicator="dot"
+            size="sm"
+            surface="solid"
+            barColor="#18181b"
+            intro={false}
+            collapse="never"
+          />
+        </div>
 
         <div className="flex items-center justify-end gap-2">
           <Button href="/contact" className="hidden !px-4 !py-2 md:inline-flex">
