@@ -6,7 +6,6 @@ import { HeroDepth } from "@/components/home/hero-depth";
 import { FadeIn } from "@/components/motion/reveal";
 import { Magnet } from "@/components/ui/magnet";
 import { ShimmerText } from "@/components/ui/shimmer-text";
-import { DecryptedText } from "@/components/ui/decrypted-text";
 import PatternWaves from "@/components/pattern-waves";
 import TechText from "@/components/tech-text";
 
@@ -54,13 +53,6 @@ export function Hero() {
 
         {/* Vignette pool behind copy */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_45%,#07070a_45%,transparent_100%)]" />
-
-        {/* Dual rotating 3D orbits */}
-        <div className="hero-orbit" />
-        <div className="hero-orbit hero-orbit-two" />
-
-        {/* Subtle grid texture */}
-        <div className="hero-grid-texture" />
 
         {/* Grain rising from bottom */}
         <div className="absolute inset-x-0 bottom-0 h-[40%] [mask-image:linear-gradient(to_bottom,transparent,#000_65%)]">
@@ -131,25 +123,6 @@ export function Hero() {
           </Magnet>
         </FadeIn>
 
-        {/* Client trust guarantee row */}
-        <FadeIn
-          delay={0.46}
-          y={10}
-          className="mt-6 flex flex-wrap items-center justify-center gap-5 text-xs text-white/60"
-        >
-          <span className="inline-flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-accent-blue" />
-            100% Client Ownership
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-accent-orange" />
-            Deployment Included
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
-            Work with the Founders
-          </span>
-        </FadeIn>
       </HeroDepth>
 
       {/* Services Strip matching user reference image: • Websites • Apps • Custom Software • Marketing • SEO • AI Integration • ... Scroll ↓ */}
@@ -160,7 +133,7 @@ export function Hero() {
             {SERVICES.map((service) => (
               <span key={service} className="inline-flex items-center gap-3.5 sm:gap-6 shrink-0">
                 <span className="hover:text-white transition-colors cursor-default">
-                  <DecryptedText text={service} speed={26} />
+                  {service}
                 </span>
                 <span className="text-white/30 select-none">•</span>
               </span>

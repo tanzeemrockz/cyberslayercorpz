@@ -9,7 +9,7 @@ const FAQS: SplitAccordionItem[] = [
     id: "timeline",
     question: "How long does a typical build take?",
     answer:
-      "Standard bespoke web projects and business platforms are typically scoped, designed, and deployed in 1 to 2 weeks. Custom applications and complex platforms depend on feature depth, with milestone sprints defined clearly up front.",
+      "Standard websites typically take 1 to 2 weeks. For custom applications, we agree on a timeline after reviewing the features.",
   },
   {
     id: "payment",
@@ -21,13 +21,13 @@ const FAQS: SplitAccordionItem[] = [
     id: "ownership",
     question: "Do I truly get 100% ownership of the code?",
     answer:
-      "Yes, absolutely. We hand over the complete Git repository, production build scripts, assets, and DNS configuration. You are never locked into proprietary subscriptions or agency silos.",
+      "Yes. We hand over the Git repository, build scripts, assets, and DNS configuration.",
   },
   {
     id: "stack",
     question: "What stack do you build with?",
     answer:
-      "We specialize in modern, high-speed technologies: Next.js, React 19, TypeScript, Tailwind CSS, Node.js, and edge deployment platforms like Vercel and Cloudflare.",
+      "We use Next.js, React, TypeScript, Tailwind CSS, and Node.js, with deployment on Vercel or Cloudflare.",
   },
 ];
 
@@ -40,7 +40,7 @@ export function ClientFAQ() {
             Frequently asked questions.
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/60 leading-relaxed">
-            Have a different question or specific technical requirement? Reach out directly and we&apos;ll help you sort it out.
+            Have another question? Contact us to discuss your requirements.
           </p>
         </div>
 

@@ -8,25 +8,25 @@ const STEPS = [
   {
     step: "01",
     phase: "Discovery & Architecture",
-    description: "We audit your existing assets, unpack your business goals, and map out the exact structural and technical blueprint.",
+    description: "We review your goals and existing assets, then agree on scope and milestones.",
     deliverable: "Technical Scope · Wireframes · Milestone Plan",
   },
   {
     step: "02",
-    phase: "Design & Interface Dynamics",
-    description: "Crafting a bespoke visual identity, high-fidelity responsive layouts, interactive components, and dynamic typography in Google Sans.",
+    phase: "Design",
+    description: "We design responsive layouts and review the prototype with you.",
     deliverable: "High-Fidelity Prototype · Design System",
   },
   {
     step: "03",
-    phase: "High-Performance Build",
-    description: "Developing with clean, semantic Next.js and TypeScript, integrating custom features, backend APIs, and responsive optimizations.",
+    phase: "Development",
+    description: "We build the agreed features, connect APIs, and test across screen sizes.",
     deliverable: "Production Codebase · Responsive Verification",
   },
   {
     step: "04",
-    phase: "Launch & Scaled Growth",
-    description: "Deploying to edge infrastructure, configuring domain DNS, running Lighthouse audits, and providing ongoing engineering support.",
+    phase: "Launch & Handover",
+    description: "We deploy the site, configure DNS, check performance, and hand over the source code.",
     deliverable: "Live Deployment · Source Handover · SEO Verification",
   },
 ];
@@ -38,11 +38,11 @@ export function ExecutionRoadmap() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-white">
-              How we execute <span className="hero-orange">from day one.</span>
+              Our <span className="hero-orange">process</span>
             </h2>
           </div>
           <p className="max-w-md text-sm text-white/60 leading-relaxed">
-            A disciplined, milestone-driven workflow designed to eliminate guesswork, speed up turnaround, and ensure dependable delivery.
+            Each stage has a deliverable for you to review.
           </p>
         </div>
 
