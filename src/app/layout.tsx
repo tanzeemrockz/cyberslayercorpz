@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar/navbar";
 import { Footer } from "@/components/footer/footer";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 
 export const metadata: Metadata = {
   title: {
@@ -33,6 +34,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
+          <ScrollProgress />
           <Navbar />
           <main id="main-content" className="flex-1">{children}</main>
           <Footer />

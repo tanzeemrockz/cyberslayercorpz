@@ -2,6 +2,8 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DitherField } from "@/components/ui/dither-field";
 import { SelectedWord } from "@/components/home/hero-selected-word";
+import { HeroDepth } from "@/components/home/hero-depth";
+import { FadeIn } from "@/components/motion/reveal";
 import PatternWaves from "@/components/pattern-waves";
 import TechText from "@/components/tech-text";
 
@@ -68,10 +70,10 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Main Hero Content */}
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 pt-28 pb-8 text-center sm:px-8">
+      {/* Main Hero Content with scroll-linked depth & staggered mount */}
+      <HeroDepth>
         {/* Interactive TechText Canvas for CyberSlayerCorpz (selection disabled) */}
-        <div className="w-full flex justify-center mb-3">
+        <FadeIn delay={0.05} y={12} className="w-full flex justify-center mb-3">
           <TechText
             className="hero-tech-text"
             text="CyberSlayerCorpz"
@@ -87,50 +89,62 @@ export function Hero() {
             sweep
             speed={0.8}
           />
-        </div>
+        </FadeIn>
 
         {/* Signature Headline blending SelectedWord collaborator frame + radiant glow */}
-        <h1 className="text-3xl leading-[1.12] font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-[4.25rem]">
-          We build webpages that{" "}
-          <SelectedWord>
-            <span className="hero-orange font-bold">slay</span>
-          </SelectedWord>{" "}
-          the others.
-        </h1>
+        <FadeIn delay={0.14} y={20}>
+          <h1 className="text-3xl leading-[1.12] font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-[4.25rem]">
+            We build webpages that{" "}
+            <SelectedWord delay={0.35}>
+              <span className="hero-orange font-bold">slay</span>
+            </SelectedWord>{" "}
+            the others.
+          </h1>
+        </FadeIn>
 
-        <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed font-normal text-white/70">
-          Websites, digital platforms, and custom software engineered with modern
-          speed and precision to make your business impossible to overlook.
-        </p>
+        <FadeIn delay={0.26} y={16}>
+          <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed font-normal text-white/70">
+            Websites, digital platforms, and custom software engineered with modern
+            speed and precision to make your business impossible to overlook.
+          </p>
+        </FadeIn>
 
         {/* Action CTAs */}
-        <div className="mt-7 flex w-full flex-col sm:flex-row items-center justify-center gap-3.5 sm:w-auto">
+        <FadeIn
+          delay={0.36}
+          y={14}
+          className="mt-7 flex w-full flex-col sm:flex-row items-center justify-center gap-3.5 sm:w-auto"
+        >
           <Button href="/contact" variant="primary" className="px-6 py-3 text-sm">
             Start a project
-            <ArrowUpRight className="size-4" />
+            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Button>
           <Button href="/work" variant="secondary" className="px-6 py-3 text-sm">
             Explore our work
-            <ArrowUpRight className="size-4" />
+            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Button>
-        </div>
+        </FadeIn>
 
         {/* Client trust guarantee row */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-5 text-xs text-white/60">
+        <FadeIn
+          delay={0.46}
+          y={10}
+          className="mt-6 flex flex-wrap items-center justify-center gap-5 text-xs text-white/60"
+        >
           <span className="inline-flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-accent-blue" />
             100% Client Ownership
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-accent-orange" />
-            &lt; 1s Edge Performance
+            Edge-Hosted Builds
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-emerald-400" />
             Direct Founder Delivery
           </span>
-        </div>
-      </div>
+        </FadeIn>
+      </HeroDepth>
 
       {/* Services Strip matching user reference image: • Websites • Apps • Custom Software • Marketing • SEO • AI Integration • ... Scroll ↓ */}
       <div className="w-full border-t border-white/[0.08] bg-[#070708]/85 backdrop-blur-md relative z-20">

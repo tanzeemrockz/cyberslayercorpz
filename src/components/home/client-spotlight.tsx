@@ -13,7 +13,9 @@ import {
   Award,
   Layers,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
 const HIGHLIGHTS = [
   {
@@ -146,7 +148,11 @@ export function ClientSpotlight() {
 
               {/* Visual Showcase Centerpiece */}
               <div className="relative my-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
-                <div className="relative size-44 sm:size-52 shrink-0 drop-shadow-[0_15px_35px_rgba(255,138,61,0.25)] transition-transform duration-500 hover:scale-105">
+                <motion.div
+                  whileHover={{ y: -6, rotate: -1.5, scale: 1.04 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 20 }}
+                  className="relative size-44 sm:size-52 shrink-0 drop-shadow-[0_15px_35px_rgba(255,138,61,0.25)]"
+                >
                   <Image
                     src="/work/nizambutterfly-classic.png"
                     alt="Nizam Butterfly Ready-Roasted Vermicelli"
@@ -154,7 +160,7 @@ export function ClientSpotlight() {
                     sizes="(max-width: 640px) 176px, 208px"
                     className="object-contain"
                   />
-                </div>
+                </motion.div>
 
                 <div className="flex flex-col gap-2 max-w-xs">
                   <span className="text-xs font-semibold text-accent-orange uppercase tracking-wider">
@@ -194,35 +200,34 @@ export function ClientSpotlight() {
           </div>
 
           {/* Highlights & Metrics Cards (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+          <Stagger stagger={0.07} className="lg:col-span-5 flex flex-col justify-between gap-4">
             {HIGHLIGHTS.map((h) => {
               const Icon = h.icon;
               return (
-                <div
-                  key={h.title}
-                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0c0c10] p-5 sm:p-6 transition-all duration-300 hover:border-white/20 hover:bg-[#111116]"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="size-10 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-accent-orange shrink-0 group-hover:bg-accent-orange/10 transition-colors">
-                      <Icon className="size-5" />
+                <StaggerItem key={h.title}>
+                  <div className="card card-interactive group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0c0c10] p-5 sm:p-6 transition-all duration-300 hover:border-white/25 hover:bg-[#111116] hover:-translate-y-0.5">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="size-10 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-accent-orange shrink-0 transition-all duration-300 group-hover:bg-accent-orange/10 group-hover:scale-105">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </div>
+                      <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/70">
+                        {h.stat}
+                      </span>
                     </div>
-                    <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-mono font-medium text-white/70">
-                      {h.stat}
-                    </span>
-                  </div>
 
-                  <div className="mt-4">
-                    <h4 className="text-sm font-semibold text-white tracking-tight group-hover:text-accent-orange transition-colors">
-                      {h.title}
-                    </h4>
-                    <p className="mt-1.5 text-xs leading-relaxed text-white/60">
-                      {h.description}
-                    </p>
+                    <div className="mt-4">
+                      <h4 className="text-sm font-semibold text-white tracking-tight group-hover:text-accent-orange transition-colors">
+                        {h.title}
+                      </h4>
+                      <p className="mt-1.5 text-xs leading-relaxed text-white/60">
+                        {h.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </Stagger>
         </div>
 
         {/* Footnote Bar */}

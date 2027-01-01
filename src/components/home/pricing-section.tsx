@@ -4,6 +4,7 @@ import { Check, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
 const FEATURES = [
   "Custom responsive layout tailored to your offer",
@@ -38,7 +39,7 @@ export function PricingSection() {
             </div>
           </div>
 
-          <div className="card relative overflow-hidden p-8 sm:p-10 border border-white/[0.12] bg-surface/90 backdrop-blur-xl">
+          <div className="card card-interactive relative overflow-hidden p-8 sm:p-10 border border-white/[0.12] bg-surface/90 backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
               <div>
                 <h3 className="text-xl font-semibold text-white">
@@ -60,16 +61,18 @@ export function PricingSection() {
               ₹3,500 advance to begin engineering. Balance upon verified launch.
             </p>
 
-            <ul className="flex flex-col gap-3.5 border-t border-white/[0.06] pt-6 pb-8">
+            <Stagger stagger={0.05} className="flex flex-col gap-3.5 border-t border-white/[0.06] pt-6 pb-8">
               {FEATURES.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-fg-muted">
-                  <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-emerald-400/10 text-emerald-400">
-                    <Check className="size-3" strokeWidth={2.5} />
-                  </span>
-                  <span>{item}</span>
-                </li>
+                <StaggerItem key={item}>
+                  <div className="flex items-start gap-3 text-sm text-fg-muted">
+                    <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-emerald-400/10 text-emerald-400">
+                      <Check className="size-3" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </div>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
 
             <Button href="/contact" variant="primary" className="w-full py-3.5 text-base">
               Start your build

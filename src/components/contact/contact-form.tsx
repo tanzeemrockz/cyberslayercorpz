@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { COMPANY_CONTACT } from "@/data/company";
 
 const NEEDS = [
@@ -58,7 +59,39 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: "spring", stiffness: 320, damping: 26 }}
+        className="flex flex-col items-center gap-4 px-6 py-14 text-center"
+      >
+        <svg
+          className="size-14 text-emerald-400"
+          viewBox="0 0 52 52"
+          fill="none"
+          aria-hidden="true"
+        >
+          <motion.circle
+            cx="26"
+            cy="26"
+            r="23"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          />
+          <motion.path
+            d="M15 27L22.5 34.5L37 19"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.35, delay: 0.35, ease: "easeOut" }}
+          />
+        </svg>
         <p className="text-2xl font-semibold text-fg">
           Thanks, we&apos;ll be in touch shortly.
         </p>
@@ -79,7 +112,7 @@ export function ContactForm() {
         >
           Send another request
         </button>
-      </div>
+      </motion.div>
     );
   }
 

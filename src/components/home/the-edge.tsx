@@ -1,5 +1,8 @@
+"use client";
+
 import { CheckCircle2, Zap, Lock, Users } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
 const EDGES = [
   {
@@ -9,8 +12,8 @@ const EDGES = [
   },
   {
     icon: Zap,
-    title: "Obsession with Sub-Second Speeds",
-    description: "We tune asset payloads, image pipelines, and edge routes to guarantee load times that keep visitors engaged and Google algorithms satisfied.",
+    title: "Fast Edge Architecture",
+    description: "We tune asset payloads, image pipelines, and edge routes to keep pages quick and responsive on mobile and desktop.",
   },
   {
     icon: Lock,
@@ -33,33 +36,32 @@ export function TheCyberSlayerEdge() {
             Why teams choose to work with us.
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/60">
-            We operate as an agile product engineering wing for your business, turning complex digital requirements into sleek, dependable reality.
+            We operate as an agile product engineering wing for your business, turning complex digital requirements into sleek, dependable software.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Stagger stagger={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {EDGES.map((edge) => {
             const Icon = edge.icon;
             return (
-              <div
-                key={edge.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0c0c10] p-6 transition-all duration-300 hover:border-white/20 hover:bg-[#111116]"
-              >
-                <div>
-                  <div className="size-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-accent-orange mb-5">
-                    <Icon className="size-4" />
+              <StaggerItem key={edge.title} className="h-full">
+                <div className="card card-interactive group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0c0c10] p-6 transition-all duration-300 hover:border-white/25 hover:bg-[#111116] hover:-translate-y-1">
+                  <div>
+                    <div className="size-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-accent-orange mb-5 transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-medium text-white mb-2">
+                      {edge.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
+                      {edge.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-medium text-white mb-2">
-                    {edge.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
-                    {edge.description}
-                  </p>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );
