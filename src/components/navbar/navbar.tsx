@@ -57,12 +57,12 @@ export function Navbar() {
           : "border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
         <div className="flex w-fit items-center md:hidden">
           <BrandLogo />
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:col-start-2 md:flex">
           <PillNav
             logo="/icon.svg"
             logoAlt="CyberSlayerCorpz home"
@@ -81,7 +81,7 @@ export function Navbar() {
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2 md:col-start-3">
           <Button href="/contact" className="hidden !px-4 !py-2 md:inline-flex">
             Start a project
             <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
