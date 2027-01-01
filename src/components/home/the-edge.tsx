@@ -8,22 +8,22 @@ const EDGES = [
   {
     icon: Users,
     title: "Direct Founder Engineering",
-    description: "No account executives or layers of bureaucracy. You communicate directly with the builders responsible for your codebase.",
+    description: "Talk directly to the people building your project.",
   },
   {
     icon: Zap,
-    title: "Fast Edge Architecture",
-    description: "We tune asset payloads, image pipelines, and edge routes to keep pages quick and responsive on mobile and desktop.",
+    title: "Page Performance",
+    description: "We optimize images, page assets, and hosting for mobile and desktop.",
   },
   {
     icon: Lock,
     title: "100% Client Code & IP Ownership",
-    description: "No proprietary lock-ins or closed-garden platforms. Every line of code, git repository, deployment script, and domain belongs entirely to you.",
+    description: "You receive the source code, repository, deployment scripts, and domain access.",
   },
   {
     icon: CheckCircle2,
     title: "Transparent Fixed Milestones",
-    description: "Predictable schedules, transparent pricing (₹7,000 starter package with 50% advance), and verified delivery before final handover.",
+    description: "We agree on milestones and pricing up front. The starter package is ₹7,000 with a 50% advance.",
   },
 ];
 
@@ -33,10 +33,10 @@ export function TheCyberSlayerEdge() {
       <Container className="flex flex-col gap-14 sm:gap-18">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
           <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-white">
-            Why teams choose to work with us.
+            Working with CSC
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/60">
-            We operate as an agile product engineering wing for your business, turning complex digital requirements into sleek, dependable software.
+            Know who you’re working with, what’s included, and when each milestone is due.
           </p>
         </div>
 

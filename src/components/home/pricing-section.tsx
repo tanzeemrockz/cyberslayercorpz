@@ -24,18 +24,17 @@ export function PricingSection() {
           <div className="flex flex-col gap-6">
             <SectionHeading
               eyebrow="Simple Starting Point"
-              title="One focused build,"
-              highlight="one clear price."
-              description="A polished, mobile-first website with the essentials your business needs to launch with authority. Everything built for speed, conversion, and longevity."
+              title="Website pricing"
+              description="A responsive website with hosting setup, inquiry routing, and source code handover."
             />
 
             <div className="flex flex-col gap-4 pt-2">
               <div className="rounded-2xl border border-white/[0.08] bg-surface p-6">
                 <span className="text-xs font-semibold tracking-wider uppercase text-white/50">
-                  Connected Systems Included
+                  Client ownership
                 </span>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-                  We unite your offer, interface, inquiry path, and technical foundation into one dependable engine. Your domain, hosting, source code, and credentials remain 100% yours.
+                  Your domain, hosting, source code, and credentials remain yours.
                 </p>
               </div>
             </div>
@@ -63,7 +62,7 @@ export function PricingSection() {
               <span className="text-sm text-fg-muted">complete setup</span>
             </div>
             <p className="text-xs text-white/50 -mt-4 mb-7">
-              ₹3,500 advance to begin engineering. Balance upon verified launch.
+              ₹3,500 to start. The balance is due after you approve the launch.
             </p>
 
             <Stagger stagger={0.05} className="flex flex-col gap-3.5 border-t border-white/[0.06] pt-6 pb-8">

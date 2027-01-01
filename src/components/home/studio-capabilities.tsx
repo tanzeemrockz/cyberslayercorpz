@@ -7,37 +7,37 @@ import { Stagger, StaggerItem } from "@/components/motion/reveal";
 const CAPABILITIES = [
   {
     icon: Globe,
-    title: "High-Performance Web Systems",
+    title: "Web Development",
     description:
-      "Modern SSR and edge-rendered web platforms engineered for fast load times, clear visual design, and high conversion.",
+      "Responsive websites and web platforms, with fast page loads and clear paths to contact or purchase.",
     tags: ["Next.js", "React 19", "Edge Compute", "TypeScript"],
   },
   {
     icon: Code2,
-    title: "Custom Applications & Platforms",
+    title: "Custom Applications",
     description:
-      "Bespoke software solutions, client dashboards, automated booking engines, and custom APIs built to run your core operations without friction.",
+      "Client dashboards, booking systems, and APIs tailored to your operations.",
     tags: ["Full-Stack", "REST / GraphQL", "SQLite / Postgres", "Cloud Native"],
   },
   {
     icon: Cpu,
     title: "AI Integration & Workflows",
     description:
-      "Practical agentic workflows, conversational inquiry bots, automated content routing, and LLM-assisted systems that save manual hours.",
+      "Inquiry bots, content routing, and AI-assisted workflows for repetitive tasks.",
     tags: ["LLM Agents", "Task Automation", "Custom Pipelines"],
   },
   {
     icon: LineChart,
     title: "Technical SEO & Search Readiness",
     description:
-      "Clean technical SEO built right into semantic HTML architecture, structured schema markup, and Core Web Vitals.",
+      "Semantic HTML, structured data, and page performance improvements to help search engines understand your site.",
     tags: ["Semantic HTML", "Schema.org", "Core Web Vitals", "Analytics"],
   },
   {
     icon: Palette,
     title: "Creative Identity & Motion",
     description:
-      "Distinctive dark-mode design languages, interactive typography, dynamic visuals, and responsive micro-interactions.",
+      "Visual identities, typography, and motion designed for responsive interfaces.",
     tags: ["Visual Design", "Framer Motion", "WebGL Shaders", "UI Systems"],
   },
   {
@@ -84,7 +84,7 @@ export function StudioCapabilities() {
                     {cap.tags.map((t) => (
                       <span
                         key={t}
-                        className="px-2 py-0.5 rounded text-[11px] text-white/45 bg-white/[0.03] transition-colors group-hover:text-white/65"
+                        className="px-2 py-0.5 rounded text-[11px] text-white/65 bg-white/[0.03] transition-colors group-hover:text-white/65"
                       >
                         {t}
                       </span>

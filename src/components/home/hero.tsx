@@ -107,8 +107,7 @@ export function Hero() {
 
         <FadeIn delay={0.26} y={16}>
           <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed font-normal text-white/70">
-            Websites, digital platforms, and custom software engineered with modern
-            speed and precision to make your business impossible to overlook.
+            We build websites, apps, and custom software for businesses.
           </p>
         </FadeIn>
 
@@ -144,11 +143,11 @@ export function Hero() {
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-accent-orange" />
-            Edge-Hosted Builds
+            Deployment Included
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-emerald-400" />
-            Direct Founder Delivery
+            Work with the Founders
           </span>
         </FadeIn>
       </HeroDepth>

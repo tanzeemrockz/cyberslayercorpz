@@ -71,6 +71,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={link.href === activeHref ? "page" : undefined}
               onMouseEnter={() => setHovered(link.href)}
               className={cn(
                 "relative isolate rounded-full px-4 py-1.5 text-sm font-medium tracking-normal transition-colors duration-300",
@@ -126,13 +127,14 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE_OUT }}
-            className="overflow-hidden md:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#070708] md:hidden"
           >
             <div className="flex flex-col px-5 pt-2 pb-6">
               {NAV_LINKS.map((link, i) => (
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={link.href === activeHref ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
                     "flex items-center justify-between border-b border-white/[0.06] py-4 text-sm font-medium tracking-normal transition-colors hover:text-fg",
