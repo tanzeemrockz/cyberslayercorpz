@@ -57,16 +57,13 @@ export function Navbar() {
           : "border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
-        <div className="flex w-fit items-center md:hidden">
-          <BrandLogo />
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        <div className="flex w-fit items-center">
+          <BrandLogo className="[&>svg]:size-9 [&>svg]:rounded-lg [&>span]:text-base" />
         </div>
 
-        <div className="hidden md:col-start-2 md:flex">
+        <div className="hidden lg:col-start-2 lg:flex">
           <PillNav
-            logo="/icon.svg"
-            logoAlt="CyberSlayerCorpz home"
-            logoHref="/"
             items={NAV_LINKS}
             activeHref={activeHref}
             linkComponent={Link}
@@ -81,8 +78,8 @@ export function Navbar() {
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2 md:col-start-3">
-          <Button href="/contact" className="hidden !px-4 !py-2 md:inline-flex">
+        <div className="flex items-center justify-end gap-2 lg:col-start-3">
+          <Button href="/contact" className="hidden !px-4 !py-2 lg:inline-flex">
             Start a project
             <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Button>
@@ -93,7 +90,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="flex size-11 flex-col items-center justify-center gap-[5px] rounded-full border border-white/10 transition-colors hover:border-white/25 md:hidden"
+            className="flex size-11 flex-col items-center justify-center gap-[5px] rounded-full border border-white/10 transition-colors hover:border-white/25 lg:hidden"
           >
             <span
               className={cn(
@@ -118,7 +115,7 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE_OUT }}
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#070708] md:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#070708] lg:hidden"
           >
             <div className="flex flex-col px-5 pt-2 pb-6">
               {NAV_LINKS.map((link, i) => (
