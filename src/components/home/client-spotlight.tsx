@@ -52,7 +52,7 @@ const HIGHLIGHTS = [
 
 export function ClientSpotlight() {
   return (
-    <section className="relative py-24 sm:py-32 border-b border-white/[0.08] bg-[#070708] overflow-hidden">
+    <section id="work-showcase" className="relative scroll-mt-16 py-24 sm:py-32 border-b border-white/[0.08] bg-[#070708] overflow-hidden">
       {/* Subtle background ambient glow */}
       <div
         aria-hidden

@@ -46,31 +46,36 @@ export async function POST(request: Request) {
     receivedAt: new Date().toISOString(),
   };
 
-  // Optional webhook forwarding (e.g. Discord, Slack, Zapier, or custom endpoint)
-  const webhookUrl = process.env.LEADS_WEBHOOK_URL;
-  if (webhookUrl) {
-    try {
-      const forwardRes = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead),
-      });
-      if (!forwardRes.ok) {
-        console.error("Lead webhook returned non-OK status:", forwardRes.status);
-        return NextResponse.json(
-          { error: "Unable to deliver your request right now." },
-          { status: 502 }
-        );
-      }
-    } catch (err) {
-      console.error("Lead webhook delivery failed:", err);
+  const webhookUrl = process.env.LEADS_WEBHOOK_URL?.trim();
+  if (!webhookUrl) {
+    console.error("Lead webhook is not configured.");
+    return NextResponse.json(
+      { error: "The inquiry form is temporarily unavailable." },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const forwardRes = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(8_000),
+      redirect: "error",
+    });
+    if (!forwardRes.ok) {
+      console.error("Lead webhook returned non-OK status:", forwardRes.status);
       return NextResponse.json(
         { error: "Unable to deliver your request right now." },
         { status: 502 }
       );
     }
-  } else {
-    console.log("New lead received:", lead);
+  } catch {
+    console.error("Lead webhook delivery failed.");
+    return NextResponse.json(
+      { error: "Unable to deliver your request right now." },
+      { status: 502 }
+    );
   }
 
   return NextResponse.json({ ok: true });

@@ -1,8 +1,5 @@
 import { Hero } from "@/components/home/hero";
-import { StudioStats } from "@/components/home/studio-stats";
-import { InteractiveBento } from "@/components/home/interactive-bento";
 import { StudioCapabilities } from "@/components/home/studio-capabilities";
-import { TheCyberSlayerEdge } from "@/components/home/the-edge";
 import { ClientSpotlight } from "@/components/home/client-spotlight";
 import { ExecutionRoadmap } from "@/components/home/execution-roadmap";
 import { PricingSection } from "@/components/home/pricing-section";
@@ -13,18 +10,14 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <StudioStats />
-      <StudioCapabilities />
-      <InteractiveBento />
-      <TheCyberSlayerEdge />
       <ClientSpotlight />
+      <StudioCapabilities />
       <ExecutionRoadmap />
       <PricingSection />
       <ClientFAQ />
       <CTASection
-        eyebrow="Initiate Project"
-        title="Ready to build something that slays?"
-        description="Tell us what you're trying to build. We'll help you engineer the right architecture and execute with speed."
+        title="Have a project in mind?"
+        description="Share your requirements and we’ll discuss the scope."
       />
     </>
   );
