@@ -5,6 +5,7 @@ import { ArrowUpRight, ExternalLink, Globe, Lock, Award, MessageCircle, Zap } fr
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { CTASection } from "@/components/shared/cta-section";
+import { TiltedCard } from "@/components/ui/tilted-card";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -62,7 +63,7 @@ export default function WorkPage() {
           </div>
 
           {/* Nizam Butterfly Card */}
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c10] shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+          <TiltedCard maxTilt={3} className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c10] shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
             <div className="flex h-11 items-center justify-between border-b border-white/[0.08] bg-black/70 px-4 sm:px-6">
               <div className="flex items-center gap-2">
                 <span className="size-3 rounded-full bg-red-500/80" />
@@ -130,7 +131,7 @@ export default function WorkPage() {
                 />
               </div>
             </div>
-          </div>
+          </TiltedCard>
         </Container>
       </section>
 

@@ -4,6 +4,9 @@ import { DitherField } from "@/components/ui/dither-field";
 import { SelectedWord } from "@/components/home/hero-selected-word";
 import { HeroDepth } from "@/components/home/hero-depth";
 import { FadeIn } from "@/components/motion/reveal";
+import { Magnet } from "@/components/ui/magnet";
+import { ShimmerText } from "@/components/ui/shimmer-text";
+import { DecryptedText } from "@/components/ui/decrypted-text";
 import PatternWaves from "@/components/pattern-waves";
 import TechText from "@/components/tech-text";
 
@@ -96,7 +99,7 @@ export function Hero() {
           <h1 className="text-3xl leading-[1.12] font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-[4.25rem]">
             We build webpages that{" "}
             <SelectedWord delay={0.35}>
-              <span className="hero-orange font-bold">slay</span>
+              <ShimmerText className="font-bold">slay</ShimmerText>
             </SelectedWord>{" "}
             the others.
           </h1>
@@ -115,14 +118,18 @@ export function Hero() {
           y={14}
           className="mt-7 flex w-full flex-col sm:flex-row items-center justify-center gap-3.5 sm:w-auto"
         >
-          <Button href="/contact" variant="primary" className="px-6 py-3 text-sm">
-            Start a project
-            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Button>
-          <Button href="/work" variant="secondary" className="px-6 py-3 text-sm">
-            Explore our work
-            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Button>
+          <Magnet strength={0.22}>
+            <Button href="/contact" variant="primary" className="px-6 py-3 text-sm">
+              Start a project
+              <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Button>
+          </Magnet>
+          <Magnet strength={0.18}>
+            <Button href="/work" variant="secondary" className="px-6 py-3 text-sm">
+              Explore our work
+              <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Button>
+          </Magnet>
         </FadeIn>
 
         {/* Client trust guarantee row */}
@@ -154,7 +161,7 @@ export function Hero() {
             {SERVICES.map((service) => (
               <span key={service} className="inline-flex items-center gap-3.5 sm:gap-6 shrink-0">
                 <span className="hover:text-white transition-colors cursor-default">
-                  {service}
+                  <DecryptedText text={service} speed={26} />
                 </span>
                 <span className="text-white/30 select-none">•</span>
               </span>

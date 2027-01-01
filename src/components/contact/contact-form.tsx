@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
+import { ParticleButton } from "@/components/ui/particle-button";
 import { COMPANY_CONTACT } from "@/data/company";
 
 const NEEDS = [
@@ -219,13 +220,13 @@ export function ContactForm() {
         </label>
       </div>
 
-      <button
+      <ParticleButton
         type="submit"
         disabled={status === "submitting"}
-        className="min-h-[44px] self-start rounded-full bg-fg px-6 py-3 text-sm font-medium text-black transition-colors hover:bg-white disabled:opacity-50"
+        className="self-start"
       >
         {status === "submitting" ? "Sending…" : "Send project request"}
-      </button>
+      </ParticleButton>
 
       {status === "error" && (
         <p role="alert" className="text-sm text-accent-orange">

@@ -16,6 +16,8 @@ import {
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
+import { TiltedCard } from "@/components/ui/tilted-card";
+import { DecryptedText } from "@/components/ui/decrypted-text";
 
 const HIGHLIGHTS = [
   {
@@ -66,7 +68,9 @@ export function ClientSpotlight() {
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full border border-accent-orange/20 bg-accent-orange/10 px-4 py-1.5 text-xs font-semibold text-accent-orange tracking-wider uppercase mb-5">
             <Award className="size-3.5" aria-hidden="true" />
-            <span>First Client Production Release</span>
+            <span>
+              <DecryptedText text="First Client Production Release" speed={22} />
+            </span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight">
@@ -97,7 +101,8 @@ export function ClientSpotlight() {
         {/* Main Showcase Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Interactive Browser Mockup (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c10] shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300 hover:border-white/20">
+          <div className="lg:col-span-7 flex">
+            <TiltedCard maxTilt={3.5} className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c10] shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-white/25">
             {/* Browser Window Chrome */}
             <div className="flex h-11 items-center justify-between border-b border-white/[0.08] bg-black/70 px-4 sm:px-6">
               <div className="flex items-center gap-2">
@@ -197,6 +202,7 @@ export function ClientSpotlight() {
                 </Link>
               </div>
             </div>
+            </TiltedCard>
           </div>
 
           {/* Highlights & Metrics Cards (5 cols) */}

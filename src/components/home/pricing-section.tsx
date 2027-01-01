@@ -5,6 +5,8 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
+import { TiltedCard } from "@/components/ui/tilted-card";
+import { Magnet } from "@/components/ui/magnet";
 
 const FEATURES = [
   "Custom responsive layout tailored to your offer",
@@ -39,7 +41,10 @@ export function PricingSection() {
             </div>
           </div>
 
-          <div className="card card-interactive relative overflow-hidden p-8 sm:p-10 border border-white/[0.12] bg-surface/90 backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1">
+          <TiltedCard
+            maxTilt={4}
+            className="card card-interactive relative overflow-hidden p-8 sm:p-10 border border-white/[0.12] bg-surface/90 backdrop-blur-xl transition-colors duration-300 hover:border-white/25"
+          >
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
               <div>
                 <h3 className="text-xl font-semibold text-white">
@@ -74,11 +79,13 @@ export function PricingSection() {
               ))}
             </Stagger>
 
-            <Button href="/contact" variant="primary" className="w-full py-3.5 text-base">
-              Start your build
-              <ArrowUpRight className="size-4" />
-            </Button>
-          </div>
+            <Magnet strength={0.14} className="w-full">
+              <Button href="/contact" variant="primary" className="w-full py-3.5 text-base">
+                Start your build
+                <ArrowUpRight className="size-4" />
+              </Button>
+            </Magnet>
+          </TiltedCard>
         </div>
       </Container>
     </section>
