@@ -1,4 +1,6 @@
 import { Hero } from "@/components/home/hero";
+import { StudioStats } from "@/components/home/studio-stats";
+import { InteractiveBento } from "@/components/home/interactive-bento";
 import { StudioCapabilities } from "@/components/home/studio-capabilities";
 import { TheCyberSlayerEdge } from "@/components/home/the-edge";
 import { ClientSpotlight } from "@/components/home/client-spotlight";
@@ -11,7 +13,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <StudioStats />
       <StudioCapabilities />
+      <InteractiveBento />
       <TheCyberSlayerEdge />
       <ClientSpotlight />
       <ExecutionRoadmap />
